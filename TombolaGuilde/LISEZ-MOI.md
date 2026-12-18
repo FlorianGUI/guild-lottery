@@ -17,5 +17,12 @@ Courriers invalides ou tardifs : onglet Administrer > Remboursements > « Renvoy
 
 ## Textures
 `Textures/` : PNG/JPG en puissances de deux ; les dimensions utiles figurent dans `Textures.lua`.
-Remplacez un fichier par une version plus grande avec le même nom et les mêmes proportions : pour un PNG de même
-canevas, rien d'autre à modifier.
+Les boutons d'étape, le bouton orné, la bannière, les cadres de panneaux, les tickets, le fond parchemin
+et le médaillon sont produits à partir des images HD de `Design/Images` par `tools/preparer_textures.py`
+(texte retiré des images, découpage en morceaux étirables). Après avoir modifié une image source :
+`python3 tools/preparer_textures.py`.
+
+## Aperçu hors jeu
+`python3 tools/apercu/apercu.py` exécute l'addon avec une API WoW simulée, joue un scénario complet
+(création, ouverture, achats, tirage, clôture, mode test) et enregistre une image de chaque écran dans
+`tools/apercu/sortie/`. Dépendances : `pip install lupa pillow numpy`.

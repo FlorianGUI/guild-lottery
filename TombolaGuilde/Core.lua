@@ -44,16 +44,35 @@ function TG:Msg(text)
   print("|cffffd100Tombola de Guilde|r : " .. tostring(text))
 end
 
+-- Texture standard du jeu utilisée si une image de l'addon manque
+local FALLBACK = "Interface\\Buttons\\WHITE8X8"
+
+-- Applique une texture de l'addon (zone utile w × h du canevas cw × ch)
 function TG.SetTex(tex, name)
   local d = TG.TEX[name]
+  if not d then
+    tex:SetTexture(FALLBACK)
+    tex:SetTexCoord(0, 1, 0, 1)
+    tex:SetVertexColor(0.25, 0.18, 0.1, 0.8)
+    return
+  end
   tex:SetTexture(TEXPATH .. name .. d.ext)
   tex:SetTexCoord(0, d.w / d.cw, 0, d.h / d.ch)
+end
+
+-- Applique une partie d'une texture (coordonnées en pixels de l'image)
+function TG.SetTexPart(tex, name, x0, x1, y0, y1)
+  local d = TG.TEX[name]
+  if not d then return TG.SetTex(tex, name) end
+  tex:SetTexture(TEXPATH .. name .. d.ext)
+  tex:SetTexCoord(x0 / d.cw, x1 / d.cw, y0 / d.ch, y1 / d.ch)
 end
 
 -- Texture en ligne dans un texte (hauteur h en pixels)
 function TG.Icon(name, h)
   local d = TG.TEX[name]
   h = h or 14
+  if not d then return "" end
   local w = floor(h * d.w / d.h + 0.5)
   return string.format("|T%s%s%s:%d:%d:0:0:%d:%d:0:%d:0:%d|t", TEXPATH, name, d.ext, h, w, d.cw, d.ch, d.w, d.h)
 end
@@ -64,8 +83,8 @@ function TG:Money(copper, h)
   local s = floor((copper % 10000) / 100)
   local c = copper % 100
   local out = {}
-  if g > 0 or (s == 0 and c == 0) then out[#out + 1] = g .. " " .. TG.Icon("piece_or", h) end
-  if s > 0 then out[#out + 1] = s .. " " .. TG.Icon("piece_argent", h) end
+  if g > 0 or (s == 0 and c == 0) then out[#out + 1] = g .. TG.Icon("piece_or", h) end
+  if s > 0 then out[#out + 1] = s .. TG.Icon("piece_argent", h) end
   if c > 0 then out[#out + 1] = c .. " pc" end
   return table.concat(out, " ")
 end
